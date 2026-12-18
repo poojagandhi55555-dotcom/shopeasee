@@ -1,36 +1,25 @@
-# shopeasee.yml - Application Configuration
+name: ShopEase CI
 
-app:
-  name: ShopEasee
-  version: "1.0.0"
-  environment: production
-  debug: false
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
-server:
-  host: 0.0.0.0
-  port: 8080
-  cors_enabled: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
 
-database:
-  engine: postgresql
-  host: localhost
-  port: 5432
-  name: shopeasee_db
-  username: admin
-  password: "${DB_PASSWORD}"
+      - name: List project files
+        run: ls -la
 
-features:
-  guest_checkout: true
-  wishlist: true
-  discount_codes: true
-  supported_currencies:
-    - INR
-    - USD
-    - EUR
+      - name: Check required files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f stock.csv || { echo "stock.csv is missing"; exit 1; }
 
-payments:
-  gateways:
-    - name: razorpay
-      enabled: true
-    - name: stripe
-      enabled: false
+      - name: Build message
+        run: echo "ShopEase build passed"
