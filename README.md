@@ -1,0 +1,1 @@
+shopease is kirana store 
