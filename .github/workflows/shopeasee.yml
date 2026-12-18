@@ -1,0 +1,36 @@
+# shopeasee.yml - Application Configuration
+
+app:
+  name: ShopEasee
+  version: "1.0.0"
+  environment: production
+  debug: false
+
+server:
+  host: 0.0.0.0
+  port: 8080
+  cors_enabled: true
+
+database:
+  engine: postgresql
+  host: localhost
+  port: 5432
+  name: shopeasee_db
+  username: admin
+  password: "${DB_PASSWORD}"
+
+features:
+  guest_checkout: true
+  wishlist: true
+  discount_codes: true
+  supported_currencies:
+    - INR
+    - USD
+    - EUR
+
+payments:
+  gateways:
+    - name: razorpay
+      enabled: true
+    - name: stripe
+      enabled: false
